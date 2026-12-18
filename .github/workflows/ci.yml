@@ -47,7 +47,7 @@ jobs:
       - name: Validate composer.json
         run: composer validate --strict
 
-      - name: Pint — check coding style
+      - name: Pint ÔÇö check coding style
         run: ./vendor/bin/pint --test
 
   test:
