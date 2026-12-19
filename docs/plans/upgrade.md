@@ -28,7 +28,7 @@ composer require sala/framework     # ERRO — idem
 
 Igual Laravel: `composer update laravel/framework` ✅ mas `composer update laravel/laravel` ❌ — esqueleto só via Upgrade Guide / Shift / diff.
 
-## Como trazer esqueleto novo (v1.2.0 → v1.3.0)
+## Como trazer esqueleto novo (v1.3.0 → v1.4.0)
 
 ### A) Projeto clonado direto do framework (origin = salasolucoes/framework)
 
@@ -38,7 +38,7 @@ git remote set-url origin git@github-empresa:salasolucoes/framework.git
 git fetch origin --tags
 git pull origin main
 # ou travar na última tag
-git checkout v1.2.0
+git checkout v1.3.0
 composer install
 npm install
 ```
@@ -68,7 +68,7 @@ Travar numa release específica:
 
 ```bash
 git fetch upstream --tags
-git merge v1.2.0 --allow-unrelated-histories
+git merge v1.3.0 --allow-unrelated-histories
 ```
 
 Depois disso `git push origin main` vai pro **teu** repo, não pro framework.
@@ -89,13 +89,14 @@ npm install
 
 ```bash
 composer create-project sala/framework nome-do-projeto
-# = salasolucoes/framework@v1.2.0 + sala/console ^1.0 + @salasolucoes/mcp ^1.0.0
+# = salasolucoes/framework@v1.3.0 + sala/console ^1.0 + @salasolucoes/mcp ^1.0.0
 ```
 
 ## Histórico de migrações do esqueleto
 
 | Versão | O que mudou no esqueleto | Ação |
 |---|---|---|
+| `v1.3.0` | CI/CD pipeline completo (5 jobs + gate `ci-success`), Illuminate 10→12 (segurança), Symfony Config/Filesystem 7→8, PHP ^8.4, GitHub Actions v7/v6/v7, `composer audit: 0 vulns`, branch protection obrigatória, README Security & Quality | `git pull` + `composer install` + `npm install` |
 | `v1.2.0` | `abraaosala/tchiowa` → `salasolucoes/framework`, `salaab/framework` → `sala/framework` (`composer.json` + `package.json`), `salaab/framwork` → `sala/framework` no README, `salaab/base` → `sala/framework` no `create-project`, `mcp/sala` removido (extraído para `@salasolucoes/mcp` `^1.0.0` + `npm install`), `docs/packages.md` criado, `.gitignore: /docs → /docs/* + !/docs/packages.md`, link `## 📦 Ecossistema` no README, MCP universal `findProjectRoot()` + `SALA_PROJECT_ROOT` | `git pull` + `npm install` + remover `mcp/sala/` local |
 | `v1.1.0` | `boost-tchiowa` T-B1..T-B5 — Guidelines+Skills+MCP+Pint | `git pull` + `composer update` + `npm install` |
 | `v1.0.x` | `console` extraído para `sala/console` | `composer update sala/console` |
