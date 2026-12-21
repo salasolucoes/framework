@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "31836e7a26349ddc62c694b8b8ef4296",
+    "content-hash": "1f2b49083e3c3199b1e998e69da668b5",
     "packages": [
         {
             "name": "brick/math",
@@ -4205,11 +4205,17 @@
         },
         {
             "name": "sala/console",
-            "version": "1.0.0",
+            "version": "v1.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/salasolucoes/console.git",
+                "reference": "9a641e7db352dae5629f50a18be260883c299e2f"
+            },
             "dist": {
-                "type": "path",
-                "url": "../console",
-                "reference": "485e500a12ec14e0e20269e781a76aaf4b111b4f"
+                "type": "zip",
+                "url": "https://api.github.com/repos/salasolucoes/console/zipball/9a641e7db352dae5629f50a18be260883c299e2f",
+                "reference": "9a641e7db352dae5629f50a18be260883c299e2f",
+                "shasum": ""
             },
             "require": {
                 "illuminate/config": "^10.0|^11.0|^12.0",
@@ -4239,19 +4245,16 @@
                     "Sala\\Console\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "Sala\\Console\\Tests\\": "tests/"
-                }
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
             "description": "Console commands for Sala Framework (make, migrate, db, serve)",
-            "transport-options": {
-                "symlink": true,
-                "relative": true
-            }
+            "support": {
+                "issues": "https://github.com/salasolucoes/console/issues",
+                "source": "https://github.com/salasolucoes/console/tree/v1.1.0"
+            },
+            "time": "2026-12-21T10:08:38+00:00"
         },
         {
             "name": "symfony/clock",
