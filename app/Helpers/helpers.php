@@ -6,6 +6,10 @@ use App\Application\Services\FlashService;
 use App\Core\Session\Session;
 use App\Core\View\BladeFactory;
 use eftec\bladeone\BladeOne;
+use Illuminate\Config\Repository;
+use Illuminate\Container\Container;
+use Illuminate\Contracts\Filesystem\Factory as FilesystemFactory;
+use Illuminate\Contracts\Filesystem\Filesystem as FilesystemContract;
 use Illuminate\Http\RedirectResponse;
 
 if (! function_exists('env')) {
@@ -36,6 +40,23 @@ if (! function_exists('env')) {
         }
 
         return $value;
+    }
+}
+
+if (! function_exists('app')) {
+    /**
+     * Devolve o container da aplicação (já bootado pelo entrypoint).
+     * Com um argumento, resolve o binding correspondente.
+     */
+    function app(?string $abstract = null, array $parameters = []): mixed
+    {
+        $container = Container::getInstance();
+
+        if ($abstract === null) {
+            return $container;
+        }
+
+        return $container->make($abstract, $parameters);
     }
 }
 
@@ -105,13 +126,29 @@ if (! function_exists('config')) {
      */
     function config(?string $key = null, mixed $default = null): mixed
     {
-        global $container;
+        /** @var Repository $repository */
+        $repository = app('config');
 
         if ($key === null) {
-            return $container->make('config');
+            return $repository;
         }
 
-        return $container->make('config')->get($key, $default);
+        return $repository->get($key, $default);
+    }
+}
+
+if (! function_exists('storage')) {
+    /**
+     * Devolve o FilesystemManager ou um disco específico.
+     *
+     * @return FilesystemFactory|FilesystemContract
+     */
+    function storage(?string $disk = null): mixed
+    {
+        /** @var FilesystemFactory $manager */
+        $manager = app('filesystem');
+
+        return $disk === null ? $manager : $manager->disk($disk);
     }
 }
 
@@ -121,9 +158,7 @@ if (! function_exists('url')) {
      */
     function url(string $path = ''): string
     {
-        global $container;
-
-        return $container->make('url')->to($path);
+        return app('url')->to($path);
     }
 }
 

@@ -8,10 +8,12 @@ use App\Support\Facades\Route;
 use Dotenv\Dotenv;
 use Illuminate\Config\Repository as ConfigRepository;
 use Illuminate\Container\Container;
+use Illuminate\Contracts\Filesystem\Factory as FilesystemFactory;
 use Illuminate\Database\Capsule\Manager as Capsule;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Events\Dispatcher;
 use Illuminate\Filesystem\Filesystem;
+use Illuminate\Filesystem\FilesystemManager;
 use Illuminate\Http\Request;
 use Illuminate\Routing\CallableDispatcher;
 use Illuminate\Routing\Contracts\CallableDispatcher as CallableDispatcherContract;
@@ -27,15 +29,10 @@ use Whoops\Run;
 
 require __DIR__.'/../vendor/autoload.php';
 
-// Carrega variáveis de ambiente
-$dotenv = Dotenv::createImmutable(__DIR__.'/..');
-$dotenv->load();
-
-// Whoops Error Handler
-if (env('APP_DEBUG', true)) {
-    $whoops = new Run;
-    $whoops->pushHandler(new PrettyPageHandler);
-    $whoops->register();
+// Carrega variáveis de ambiente (.env é opcional; env() usa defaults/variáveis do sistema)
+if (is_file(__DIR__.'/../.env')) {
+    $dotenv = Dotenv::createImmutable(__DIR__.'/..');
+    $dotenv->load();
 }
 
 $container = new Container;
@@ -55,6 +52,15 @@ foreach ($configFiles as $file) {
 $config = new ConfigRepository($configData);
 $container->instance('config', $config);
 
+// Whoops Error Handler — usa config/app.php (já carregado acima)
+if (config('app.debug', false)) {
+    $whoops = new Run;
+    $whoops->pushHandler(new PrettyPageHandler);
+    $whoops->register();
+}
+
+date_default_timezone_set((string) config('app.timezone', 'UTC'));
+
 // Eventos
 $events = new Dispatcher($container);
 $container->instance('events', $events);
@@ -62,6 +68,10 @@ $container->instance('events', $events);
 // Filesystem
 $filesystem = new Filesystem;
 $container->instance('files', $filesystem);
+
+$filesystemManager = new FilesystemManager($container);
+$container->instance('filesystem', $filesystemManager);
+$container->instance(FilesystemFactory::class, $filesystemManager);
 
 // Database / Eloquent
 $capsule = new Capsule($container);
@@ -116,6 +126,7 @@ $container->bind(CallableDispatcherContract::class, function ($container) {
 $routes = $router->getRoutes();
 
 $url = new UrlGenerator($routes, new Request);
+$url->forceRootUrl((string) config('app.url', 'http://localhost'));
 $container->instance('url', $url);
 
 // PSR-7 / HTTP bridge
