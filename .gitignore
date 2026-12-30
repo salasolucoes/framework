@@ -8,6 +8,7 @@
 /.phpunit.result.cache
 /.phpstan.cache/
 /console
+/public/storage/
 /docs/*
 !/docs/packages.md
 !/docs/plans/
